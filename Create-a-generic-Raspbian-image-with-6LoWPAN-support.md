@@ -235,8 +235,8 @@ sudo cp -r hardfp/opt/* <path/to/root-mount>/opt
 
 ##4 Install WPAN tools and configure 6LoWPAN devices 
 
-* fire up you Raspberry Pi with the new kernel and login as user `pi`
-* clone _wpan-tools_ from Github, we'll put everything into `/opt/src`:
+* fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
+* clone _wpan-tools_ from Github, we'll put everything into `/opt/src`, todo so:
 ```
 sudo mkdir /opt/src
 sudo chown pi /opt/src
