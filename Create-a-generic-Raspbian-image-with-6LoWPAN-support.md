@@ -32,12 +32,14 @@ sudo dd if=<path/to/raspbian.img> of=/dev/sdX bs=4M
 
 * plug the SDcard into your Pi and boot
   * login into the Pi with _user_ `pi` and password `raspberry`
+  * desktop GUI should login automatically
   * _Note_: standard keyboard layout is _english_ so beware `y` and `z`!
-* first some initial configurations, run `sudo raspi-config`, and:
+* first some initial configurations, run `sudo rasps-config` (open terminal in desktop GUI), and:
   * expand filesystem
   * change default password
   * fix keyboard layout, locals and timezone
   *  if you need [help](https://www.raspberrypi.org/documentation/configuration/raspi-config.md)
+* reboot and login again to resize root filesystem
 * if you have Internet connectivity, update Raspbian 
 ```
 sudo apt-get update && sudo apt-get upgrade
