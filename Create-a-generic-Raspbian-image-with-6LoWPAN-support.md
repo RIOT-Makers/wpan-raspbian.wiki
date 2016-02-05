@@ -38,9 +38,10 @@ sudo dd if=<path/to/raspbian.img> of=/dev/sdX bs=4M
   * change default password
   * fix keyboard layout, locals and timezone
   *  if you need [help](https://www.raspberrypi.org/documentation/configuration/raspi-config.md)
-* if you have Internet connectivity:
-  * update Raspbian `sudo apt-get update && sudo apt-get upgrade`
-  * install your favorite editor, that is _VIM_: `sudo apt-get install vim`
+* if you have Internet connectivity, update Raspbian 
+```
+sudo apt-get update && sudo apt-get upgrade
+```
 * done, unplug the Pi, eject the SD card and proceed
 
 ##3 New Linux Kernels for the Pi
@@ -231,3 +232,16 @@ sudo cp -r hardfp/opt/* <path/to/root-mount>/opt
 * that's it, now unmount both partitions an eject the Raspbian SD-card
 
 ##4 Install WPAN tools and configure 6LoWPAN devices 
+
+* fire up you Raspberry Pi with the new kernel and login as user `pi`
+* clone _wpan-tools_ from Github, we'll put everything into `/opt/src`:
+```
+sudo mkdir /opt/src
+sudo chown pi /opt/src
+cd /opt/src
+git clone https://github.com/linux-wpan/wpan-tools 
+```
+* install some dependencies and packages, _before_ building the span-tools:
+```
+sudo apt install vim <TODO>
+```
