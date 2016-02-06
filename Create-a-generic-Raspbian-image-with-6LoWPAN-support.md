@@ -224,6 +224,10 @@ sudo cp arch/arm/boot/dts/overlays/*.dtb* <path/to/boot-partition>/overlays
 sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-partition>/kernel7.img
 ```
 * _Note_: the Kernel image name is `kernel7.img`!
+* next copy the Kernel modules for Pi 2B to the _root_ partition (_not_ boot!):
+```
+sudo cp -r .mods/lib/* <path/to/root-mount>/lib
+```
 * finally we copy the new firmware files to the `root` partition:
 ```
 cd ..
