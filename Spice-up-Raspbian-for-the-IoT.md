@@ -11,7 +11,7 @@ sudo apt install vim screen htop
 
 * basic C/C++ build environment
 ```
-sudo apt install build-essential cmake dh-autoreconf automake
+sudo apt install build-essential cmake
 ```
 
 ## Auto-init lowpan
