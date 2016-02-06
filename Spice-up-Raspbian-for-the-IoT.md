@@ -6,15 +6,14 @@
 
 * useful tools when using the terminal
 ```
-sudo apt install vim screen htop
+sudo apt install vim screen stop cmake
+```
+* some Python add ons 
+```
+sudo apt install virtualenv
 ```
 
-* basic C/C++ build environment
-```
-sudo apt install build-essential cmake
-```
-
-## Auto-init lowpan
+## Systems lowpan
 
 ## Install libcoap
 
@@ -31,5 +30,3 @@ $ ./configure --disable-documentation
 $ make
 $ sudo make install
 ```
-
-## Python packages
