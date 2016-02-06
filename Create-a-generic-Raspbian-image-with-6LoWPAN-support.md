@@ -249,5 +249,22 @@ git clone https://github.com/linux-wpan/wpan-tools
 ```
 * install some dependencies and packages, _before_ building the span-tools:
 ```
-sudo apt install vim <TODO>
+sudo apt install dh-autoreconf libnl-3-dev libnl-genl-3-dev
 ```
+* next configure 
+```
+cd /opt/src/wpan-tools
+./autogen.sh
+./configure CFLAGS='-g -O0' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib
+```
+* and afterwards build and install them
+```
+make
+sudo make install
+```
+* if everything worked fine, run a test command:
+```
+iwpan list
+```
+* if any LoWPAN devices are present, they should be listed
+* if you haven't attached a device yet, the tool will print nothing - as long as no error occurs, that's fine
