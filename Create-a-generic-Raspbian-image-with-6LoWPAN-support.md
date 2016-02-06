@@ -268,3 +268,5 @@ iwpan list
 ```
 * if any LoWPAN devices are present, they should be listed
 * if you haven't attached a device yet, the tool will print nothing - as long as no error occurs, that's fine
+
+* Well done, we are through with the basic steps - however, there is [more](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Spice-up-Raspbian-for-the-IoT)
