@@ -52,6 +52,8 @@ ifconfig
 
 ## COAP support
 
+COAP is one of the major protocols for the Internet of Things, simply said it implements a HTTP-like protocol to query sensors that provide a RESTful interface. For further information on COAP see [here](http://coap.technology) and if you want to use COAP for development or testing you may want to install one of the following libraries and tools.
+
 ### C/C++: libcoap
 
 * clone [libcoap](https://github.com/obgm/libcoap) from Github
@@ -67,6 +69,8 @@ $ ./configure --disable-documentation
 $ make
 $ sudo make install
 ```
+* we disable documentation, because otherwise you'll have to install >2GB of dependencies
+* _Note_: `libcoap` comes with a nice tool for testing named `coap-client`, so if you have a sensor node with a 802.15.4 transceiver that uses for instance [RIOT-OS](https://github.com/RIOT-OS/RIOT) with [microcoap](https://github.com/1248/microcoap) you can query that node. 
 
 ### Python2: txThings
 
