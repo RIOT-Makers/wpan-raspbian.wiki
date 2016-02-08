@@ -73,9 +73,10 @@ $ sudo make install
 ```
 * we disable documentation, because otherwise you'll have to install >2GB of dependencies
 * _Note_: `libcoap` comes with a nice tool for testing named `coap-client`, so if you have a sensor node with a 802.15.4 transceiver that uses for instance [RIOT-OS](https://github.com/RIOT-OS/RIOT) with [microcoap](https://github.com/1248/microcoap) you can query that node. 
-* to run `coap-client` you have to update the dynamic linker cache:
+* to run `coap-client` you have to update the dynamic linker cache before:
 ```
 sudo ldconfig -f /etc/ld.so.conf
+coap-client -m GET coap://[ff02::1]/.well-known/core
 ```
 
 ### Python2: txThings
