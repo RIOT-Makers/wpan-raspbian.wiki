@@ -73,6 +73,11 @@ $ sudo make install
 ```
 * we disable documentation, because otherwise you'll have to install >2GB of dependencies
 * _Note_: `libcoap` comes with a nice tool for testing named `coap-client`, so if you have a sensor node with a 802.15.4 transceiver that uses for instance [RIOT-OS](https://github.com/RIOT-OS/RIOT) with [microcoap](https://github.com/1248/microcoap) you can query that node. 
+* to run `coap-client` you have to set `LD_LIBRARY_PATH` environment variable:
+```
+LD_LIBRARY_PATH=/usr/local/lib coap-client
+```
+* or set `LD_LIBRARY_PATH` in your `.profile` or `.bashrc` config files
 
 ### Python2: txThings
 
