@@ -15,6 +15,8 @@ sudo apt install virtualenv
 
 ## Systemd lowpan
 
+Wouldn't it be nice to have your 6LoWPAN network interface up and running right on system boot? Unfortunately, wpan integration is not fully functionally so you cannot setup these devices using `/etc/network/interfaces` like for your other ethernet or wlan interfaces such as `eth0` or `wlan0`. However, with a little work around providing some helper scripts and a system service definition you can achieve the same. Proceed as follows:
+
 * first clone this repository
 ```
 sudo mkdir -p /opt/src
@@ -43,14 +45,16 @@ sudo systemctl enable lowpan.service
 sudo systemctl start lowpan.service
 ifconfig
 # ^^^^ you should see a lowpan0 device, and wpan0
-sudo systemctl stop low pan.service
+sudo systemctl stop lowpan.service
 ifconfig
 # ^^^^ lowpan0 device should be gone, only wpan0 
 ```
 
-## Install libcoap
+## COAP support
 
-* clone _libcoap_ from Github
+### C/C++: libcoap
+
+* clone [libcoap](https://github.com/obgm/libcoap) from Github
 ```
 $ cd /opt/src
 $ git clone https://github.com/obgm/libcoap.git
@@ -62,4 +66,18 @@ $ ./autogen.sh
 $ ./configure --disable-documentation
 $ make
 $ sudo make install
+```
+
+### Python2: txThings
+
+* install [txThings](https://github.com/siskin/txThings) using `pip2`:
+```
+sudo pip2 install txThings
+```
+
+### Python3: aiocoap
+
+* install [aiocoap](https://github.com/chrysn/aiocoap) using `pip3`:
+```
+sudo pip3 install aiocoap
 ```
