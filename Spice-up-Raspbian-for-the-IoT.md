@@ -2,6 +2,8 @@
 
 ## Overview
 
+Using the basic WPAN enabled Raspbian image we created using [the first guide](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Create-a-generic-Raspbian-image-with-6LoWPAN-support), we now want to add some software and convenience functionality to use the Pi in IoT projects. That means to init a 6LoWPAN device on system startup and add support for common IoT protocols to Raspbian.
+
 ## Install useful tools and packages
 
 * useful tools when using the terminal
