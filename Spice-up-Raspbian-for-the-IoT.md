@@ -38,6 +38,7 @@ sudo cp etc/default/lowpan
 sudo cp etc/systemd/system/lowpan.service /etc/systemd/system/.
 ```
 * modify _channel_ and _pan id_ in `/etc/default/lowpan` as needed
+* _optional_ you can also set the MAC/LLADDR of the lowpan interface, it changes with every boot on default
 * and finally activate the low pan autostart in systemd
 ```
 sudo systemctl enable lowpan.service
@@ -51,6 +52,7 @@ sudo systemctl stop lowpan.service
 ifconfig
 # ^^^^ lowpan0 device should be gone, only wpan0 
 ```
+* have a look at the [README](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/README.md) for details
 
 ## COAP support
 
