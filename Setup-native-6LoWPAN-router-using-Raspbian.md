@@ -70,3 +70,7 @@ sudo make install
 * that's it -- finally, step 3  done!
 
 ## Configure 6LR
+
+* replace the [ULA]() prefix (`fd00:1:2:3::/64`) with your own random prefix within range `fd00::/8`. If your are bad at generating random IPv6 prefixes:
+  * checkout [this website](http://unique-local-ipv6.com)
+  * or use [this shell script](http://www.hznet.de/tools/generate-rfc4193-addr)
