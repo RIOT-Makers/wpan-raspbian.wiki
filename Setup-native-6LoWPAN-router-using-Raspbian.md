@@ -38,7 +38,35 @@ Next on our list is a new version of `bison`, it depends on `flex` so make sure 
 ```
 cd /opt/src
 wget http://ftp.gnu.org/gnu/bison/bison-3.0.tar.gz
+tar xzf bison-3.0.tar.gz
+cd bison-3.0
+./configure
+```
+* if `configure` succeeds without errors and all dependencies are matched, build and install:
+```
+make
+sudo make install
+```
+* that's it, step 2 done!
+
 ### radvd
 
-## Configure 6LR
+Now we can finally install the router advertisement daemon for IPv6. At time of writing this there were some issues with `radvd` using LoWPAN devices running a recent Linux. So we have to use a patched fork of the original repository for now.
 
+* same, same but different we start by getting the source code and run initial configuration:
+```
+cd /opt/src
+git clone https://github.com/smlng/radvd.git radvd.smlng
+cd radvd.smlng
+git checkout pr_6lowpan
+./autogen.sh
+./configure --prefix=/usr/local --sysconfdir=/etc --mandir=/usr/share/man
+```
+* if `configure` succeeds without errors and all dependencies are matched, build and install:
+```
+make
+sudo make install
+```
+* that's it -- finally, step 3  done!
+
+## Configure 6LR
