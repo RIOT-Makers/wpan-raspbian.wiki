@@ -71,6 +71,24 @@ sudo make install
 
 ## Configure 6LR
 
+* create or edit the file `/etc/radvd.conf` with the following content
+```
+interface lowpan0
+{
+    AdvSendAdvert on;
+    UnicastOnly on;
+    AdvCurHopLimit 255;
+    AdvSourceLLAddress on;
+
+    prefix fd59:7f5:2065:7622::/64
+    {
+        AdvOnLink on;
+        AdvAutonomous on;
+        AdvRouterAddr on;
+    };
+};
+```
+
 * replace the [ULA]() prefix (`fd00:1:2:3::/64`) with your own random prefix within range `fd00::/8`. If your are bad at generating random IPv6 prefixes:
   * checkout [this website](http://unique-local-ipv6.com)
   * or use [this shell script](http://www.hznet.de/tools/generate-rfc4193-addr)
