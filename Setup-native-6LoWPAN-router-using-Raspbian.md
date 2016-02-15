@@ -82,7 +82,7 @@ interface lowpan0
 
     prefix fd00:1:2:3::/64
     {
-        AdvOnLink on;
+        AdvOnLink off;
         AdvAutonomous on;
         AdvRouterAddr on;
     };
@@ -92,6 +92,7 @@ interface lowpan0
 * replace the [ULA]() prefix (`fd00:1:2:3::/64`) with your own random prefix within range `fd00::/8`. If your are bad at generating random IPv6 prefixes:
   * checkout [this website](http://unique-local-ipv6.com)
   * or use [this shell script](http://www.hznet.de/tools/generate-rfc4193-addr)
+* _Note_: set `AdvOnLink off` otherwise the prefix will not be used for stateless address autoconfiguration, see [RFC 6775, section 5.4](https://tools.ietf.org/html/rfc6775#section-5.4) 
 
 ## Testing
 
