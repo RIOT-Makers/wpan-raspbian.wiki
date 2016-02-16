@@ -18,8 +18,8 @@ Download, build and install a recent version of `flex` as follows (as before, ev
 * first get latest flex release:
 ```
 cd /opt/src
-wget https://sourceforge.net/projects/flex/files/latest/download
-tar xjf download
+wget https://sourceforge.net/projects/flex/files/flex-2.6.0.tar.bz2
+tar xjf flex-2.6.0.tar.bz2
 cd flex-2.6.0
 ./configure
 ```
