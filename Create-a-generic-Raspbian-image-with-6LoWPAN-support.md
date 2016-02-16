@@ -166,7 +166,8 @@ sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-mount>/kernel.img
 ```
 * next install the Kernel modules to the _root_ partition (_not_ boot!):
 ```
-sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
+sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm \
+  INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
 ```
 * now, we copy the Kernel for Pi 2B:
 ```
@@ -178,7 +179,8 @@ sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-mount>/kernel7.img
 * _Note_: the Kernel image name is `kernel7.img`!
 * next install the Kernel modules again for Pi 2B to the _root_ partition (_not_ boot!):
 ```
-sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
+sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm \
+  INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
 ```
 * finally we copy the new firmware files to the `root` partition:
 ```
