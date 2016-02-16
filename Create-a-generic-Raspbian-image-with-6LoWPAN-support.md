@@ -191,6 +191,14 @@ sudo cp -r hardfp/opt/* <path/to/root-mount>/opt
 ```
 * that's it, now unmount both partitions an eject the Raspbian SD-card
 
+###4.5 Cutting edge Kernels
+
+If you want to have (or need) an even newer Linux kernel with the latest 6LoWPAN development state, you have to compile from the `bluetooth-next` Kernel branch. There are already some guides to help you out on that, so we don't want to rewrite this here again. Check the following links, they should get you started:
+
+* for the MRF24J40 transceiver look [here](https://bergzand.net/6lowpan-on-linux-with-raspberry-pis.html)
+* and for the openlabs AT86RF233 transceiver [here](http://openlabs.co/blog/archives/1-6LoWPAN-kernel-on-a-Raspberry-Pi)
+* also look at the website of the bluetooth-next development [link](http://wpan.cakelab.org)
+
 ##5 Install WPAN tools and configure 6LoWPAN devices 
 
 * fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
@@ -224,3 +232,7 @@ iwpan list
 * if you haven't attached a device yet, the tool will print nothing - as long as no error occurs, that's fine
 
 * Well done, we are through with the basic steps - however, there is [more](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Spice-up-Raspbian-for-the-IoT)
+
+## Acknowledgments
+
+This guide borrows from and builds upon an older howto, see [here](https://github.com/RIOT-OS/RIOT/wiki/How-to-install-6LoWPAN-Linux-Kernel-on-Raspberry-Pi)
