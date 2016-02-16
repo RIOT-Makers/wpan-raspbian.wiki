@@ -150,13 +150,13 @@ CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm make zImage modules dtbs -j4
 
 * plug the SD-card with the prepared Raspbian Image into a card reader of your Linux system
   * likely your system will automount the `boot` and `root` partition somewhere, check where
-  * if not, create 2 directories as mount points and mount the partitions, look for new `/dev/sdX{1,2}`
-```
-sudo mkdir -p /tmp/mnt/boot
-sudo mkdir -p /tmp/mnt/root
-sudo mount /dev/sdX1 /tmp/mnt/boot
-sudo mount /dev/sdX2 /tmp/mnt/root
-```
+  * if not, create 2 directories as mount points and mount the partitions, look for new devices named `/dev/sdX{1,2}` likely the one with the highest number, and run:
+  ```
+  sudo mkdir -p /tmp/mnt/boot
+  sudo mkdir -p /tmp/mnt/root
+  sudo mount /dev/sdX1 /tmp/mnt/boot
+  sudo mount /dev/sdX2 /tmp/mnt/root
+  ```
 * first we deploy the Kernel for Pi B and B+
 ```
 cd /opt/src/rpi_wpan/linux-rpi
