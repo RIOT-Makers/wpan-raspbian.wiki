@@ -15,6 +15,11 @@ In order to install latest version of `radvd` we first have to install some depe
 
 Download, build and install a recent version of `flex` as follows (as before, everything goes into `opt`).
 
+* _Note_: in the latest flex release (2.6.0) there is cyclic dependency between _flex_ and _bison_. To solve this first install bison via _apt_ build and install flex and bison from source, then remove flex via _apt_. 
+```
+sudo apt install flex
+```
+
 * first get latest flex release:
 ```
 cd /opt/src
@@ -27,7 +32,9 @@ cd flex-2.6.0
 ```
 make
 sudo make install
+sudo apt remove flex
 ```
+
 * that's it, step 1 done!
 
 ### bison
