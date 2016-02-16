@@ -48,6 +48,106 @@ sudo apt-get update && sudo apt-get upgrade
 
 ##3 Enable support for IEEE 802.15.4/LoWPAN devices
 
+###3.1 requirements
+
+* install device tree compiler `dtc`:
+```
+sudo apt install device-tree-compiler
+```
+
+###3.2 transceiver specific device tree overlays 
+
+**openlabs (AT86RF233)**
+
+* create file `openlabs_at86rf233-overlay.dts`
+```
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "bcrm,bcm2708";
+
+        fragment@0 {
+                target = <&spi0>;
+                __overlay__ {
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        status = "okay";
+
+  			at86rf233@0 {
+    				compatible = "atmel,at86rf233";
+    				reg = <0>;
+    				interrupts = <23 4>;
+    				interrupt-parent = <&gpio>;
+    				reset-gpio = <&gpio 24 1>;
+    				sleep-gpio = <&gpio 25 1>;
+    				spi-max-frequency = <6000000>;
+    				xtal-trim = /bits/ 8 <0x0F>;
+  			};
+
+                        spidev@0 {
+                                status = "disabled";
+                        };
+
+                        spidev@1 {
+                                status = "disabled";
+                        };
+                };
+        };
+};
+```
+* compile _dst_ file and copy to `/boot/overlays`
+```
+dtc -@ -O dtb -o openlabs_at86rf233-overlay.dtb openlabs_at86rf233-overlay.dts
+sudo cp openlabs_at86rf233-overlay.dtb /boot/overlays/.
+```
+* plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
+
+**microship (MRF24J40MA)**
+
+* create file `microship_mrf24j40-overlay.dts`
+```
+/dts-v1/;
+/plugin/;
+
+/ {
+        compatible = "bcrm,bcm2835", "bcrm,bcm2836", "bcrm,bcm2708", "bcrm,bcm2709";
+
+        fragment@0 {
+                target = <&spi0>;
+                __overlay__ {
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        status = "okay";
+
+                        mrf24j40@0 {
+                                compatible = "mrf24j40";
+                                reg = <0>;
+                                interrupts = <23 8>;
+                                interrupt-parent = <&gpio>;
+                                spi-max-frequency = <5000000>;
+                        };
+
+                        spidev@0 {
+                                status = "disabled";
+                        };
+
+                        spidev@1 {
+                                status = "disabled";
+                        };
+                };
+        };
+};
+```
+* compile _dst_ file and copy to `/boot/overlays`
+```
+dtc -@ -O dtb -o microship_mrf24j40-overlay.dtb microship_mrf24j40-overlay.dts
+sudo cp microship_mrf24j40-overlay.dtb /boot/overlays/.
+```
+* plug microship transceiver onto pinout interface of Raspberry Pi: TODO include image
+
+###3.3 enable transceiver
+
 ##4 New Linux Kernels for the Pi
 
 ###4.1 Download sources
