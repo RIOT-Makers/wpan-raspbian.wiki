@@ -112,3 +112,12 @@ radvd -c
 ```
 sudo radvd -d 5 -m stderr -n
 ```
+
+## other stuff
+
+* to manually send _neighbor solicitation_ (NS) or _router solicitation_ (RS) messages install `ndisc6`
+```
+sudo apt isntall ndisc6
+# send RS via iface lowpan0
+sudo rdisc6 lowpan0 
+```
