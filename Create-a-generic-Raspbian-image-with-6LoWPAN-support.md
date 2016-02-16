@@ -103,9 +103,9 @@ sudo cp openlabs_at86rf233-overlay.dtb /boot/overlays/.
 ```
 * plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
 
-**microship (MRF24J40MA)**
+**microchip (MRF24J40MA)**
 
-* create file `microship_mrf24j40-overlay.dts`
+* create file `microchip_mrf24j40-overlay.dts`
 ```
 /dts-v1/;
 /plugin/;
@@ -141,10 +141,10 @@ sudo cp openlabs_at86rf233-overlay.dtb /boot/overlays/.
 ```
 * compile _dst_ file and copy to `/boot/overlays`
 ```
-dtc -@ -O dtb -o microship_mrf24j40-overlay.dtb microship_mrf24j40-overlay.dts
-sudo cp microship_mrf24j40-overlay.dtb /boot/overlays/.
+dtc -@ -O dtb -o microchip_mrf24j40-overlay.dtb microchip_mrf24j40-overlay.dts
+sudo cp microchip_mrf24j40-overlay.dtb /boot/overlays/.
 ```
-* plug microship transceiver onto pinout interface of Raspberry Pi: TODO include image
+* plug microchip transceiver onto pinout interface of Raspberry Pi: TODO include image
 
 ###3.3 enable transceiver
 
@@ -154,7 +154,7 @@ dtoverlay=openlabs_at86rf233
 ```
 * or
 ```
-dtoverlay=microship_mrf24j40
+dtoverlay=microchip_mrf24j40
 ```
 * and reboot, afterwards you should be able to configure a lowpan device using tools see below
 * to check run `ifconfig -a`, you should see a `wpan0` device if successful
