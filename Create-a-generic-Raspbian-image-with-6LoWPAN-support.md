@@ -199,6 +199,8 @@ If you want to have (or need) an even newer Linux kernel with the latest 6LoWPAN
 * and for the openlabs AT86RF233 transceiver [here](http://openlabs.co/blog/archives/1-6LoWPAN-kernel-on-a-Raspberry-Pi)
 * also look at the website of the bluetooth-next development [link](http://wpan.cakelab.org)
 
+The drawback with these approaches is, that you likely loose _device tree overlay_ support which the Raspbian bootloader provides. Thus, you have to use _uboot_ and modify and compile full device tree files - no dynamic overlays on boot anymore :(
+
 ##5 Install WPAN tools and configure 6LoWPAN devices 
 
 * fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
