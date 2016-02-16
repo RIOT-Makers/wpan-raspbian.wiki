@@ -46,9 +46,11 @@ sudo apt-get update && sudo apt-get upgrade
 ```
 * done, unplug the Pi, eject the SD card and proceed
 
-##3 New Linux Kernels for the Pi
+##3 Enable support for IEEE 802.15.4/LoWPAN devices
 
-###3.1 Download sources
+##4 New Linux Kernels for the Pi
+
+###4.1 Download sources
 
 * create a base directory and change owner to your user:
 ```
@@ -80,9 +82,9 @@ git clone https://github.com/raspberrypi/tools.git
 * now we should have 4 directories under `/opt/src/rpi_wpan` namely `firmware`, `linux-rpi`, `linux-rpi2`, and `tools`
 * _Note_: to clone a single branch you need `git` with version > 1.7 (check with `git --version`)
 
-###3.2 Configure the Kernel 
+###4.2 Configure the Kernel 
 
-#### special steps for for Raspi B and B+
+#### steps for Raspi B and B+
 
 * change directory to `/opt/src/raspi-wpan/linux-rpi`
 * initials Kernel configuration with:
@@ -90,74 +92,12 @@ git clone https://github.com/raspberrypi/tools.git
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2835_defconfig
 ```
 
-* edit `arch/arm/boot/dts/bcm2835-rpi-b.dts`, and append at the following `spi0` configuration:
-```
-&spi0 {
-  status="okay";
-  spidev@0{
-    status = "disabled";
-  };
-  spidev@1{
-    status = "disabled";
-  };
-  at86rf233@0 {
-    compatible = "atmel,at86rf233";
-    reg = <0>;
-    interrupts = <23 4>;
-    interrupt-parent = <&gpio>;
-    reset-gpio = <&gpio 24 1>;
-    sleep-gpio = <&gpio 25 1>;
-    spi-max-frequency = <6000000>;
-    xtal-trim = /bits/ 8 <0x0F>;
-  };
-};
-```
-* do the same for B+, in file `arch/arm/boot/dts/bcm2835-rpi-b-plus.dts`
-
-#### special steps specific to Raspi 2B
+#### steps specific to Raspi 2B
 * change directory to `/opt/src/raspi-wpan/linux-rpi2`
 * initials Kernel configuration with:
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
 ```
-
-* edit `arch/arm/boot/dts/bcm2709-rpi-2-b.dts`, and modify section `spi0` as follows:
-```
-&spi0 {
-    pinctrl-names = "default";
-    pinctrl-0 = <&spi0_pins>;
-    status="okay";
-    spidev@0{
-        compatible = "spidev";
-        reg = <0>;      /* CE0 */
-        #address-cells = <1>;
-       #size-cells = <0>;
-       spi-max-frequency = <500000>;
-       status = "disabled";
-    };
-
-    spidev@1{
-        compatible = "spidev";
-        reg = <1>;      /* CE1 */
-        #address-cells = <1>;
-        #size-cells = <0>;
-        spi-max-frequency = <500000>;
-        status = "disabled";
-    };
-    at86rf233@0 {
-        compatible = "atmel,at86rf233";
-        reg = <0>;
-        interrupts = <23 4>;
-        interrupt-parent = <&gpio>;
-        reset-gpio = <&gpio 24 1>;
-        sleep-gpio = <&gpio 25 1>;
-        spi-max-frequency = <6000000>;
-        xtal-trim = /bits/ 8 <0x0F>;
-    };
-};
-```
-
-* _Note_: do not append this section, you have to modify it inline!!
 
 #### Kernel menuconfig (all Pi variants)
 
@@ -195,7 +135,7 @@ console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4
 * go back to the top menu again and exit, saving the configuration with `<OK>``
 * do this for both Pi configurations
 
-###3.3 build Kernel and modules (all Pi variants)
+###4.3 build Kernel and modules (all Pi variants)
 
 * compile the modified Linux Kernels by running the following commands in both directories:
 ```
@@ -203,7 +143,7 @@ CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm make zImage modules dtbs -j4
 ```
 * you can modify parameter `-j` to match number of cpu cores of your system: the more, the better
 
-###3.4 release the Kraken ... aehm Kernels
+###4.4 release the Kraken ... aehm Kernels
 
 * plug the SD-card with the prepared Raspbian Image into a card reader of your Linux system
   * likely your system will automount the `boot` and `root` partition somewhere, check where
@@ -246,7 +186,7 @@ sudo cp -r hardfp/opt/* <path/to/root-mount>/opt
 ```
 * that's it, now unmount both partitions an eject the Raspbian SD-card
 
-##4 Install WPAN tools and configure 6LoWPAN devices 
+##5 Install WPAN tools and configure 6LoWPAN devices 
 
 * fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
 * clone _wpan-tools_ from Github, we'll put everything into `/opt/src`, todo so:
