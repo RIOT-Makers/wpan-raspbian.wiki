@@ -72,8 +72,14 @@ git clone --depth 1 https://github.com/raspberrypi/linux.git --branch rpi-4.5.y 
 git clone --depth 1 https://github.com/raspberrypi/firmware.git --branch next --single-branch firmware
 ```
 
-* now we should have 3 directories under `/opt/src/rpi_wpan/` namely `firmware`, `linux-rpi`, and `linux-rpi2`
+* and finally the build tools with the right arm gcc compiler:
+```
+git clone https://github.com/raspberrypi/tools.git
+```
+
+* now we should have 4 directories under `/opt/src/rpi_wpan` namely `firmware`, `linux-rpi`, `linux-rpi2`, and `tools`
 * _Note_: to clone a single branch you need `git` with version > 1.7 (check with `git --version`)
+
 ###3.2 Configure the Kernel 
 
 #### special steps for for Raspi B and B+
