@@ -17,7 +17,7 @@ Download, build and install a recent version of `flex` as follows (as before, ev
 
 * _Note_: in the latest flex release (2.6.0) there is cyclic dependency between _flex_ and _bison_. To solve this first install bison via _apt_ build and install flex and bison from source, then remove flex via _apt_. 
 ```
-sudo apt install flex
+sudo apt install bison
 ```
 
 * first get latest flex release:
@@ -32,7 +32,7 @@ cd flex-2.6.0
 ```
 make
 sudo make install
-sudo apt remove flex
+sudo apt remove bison
 ```
 
 * that's it, step 1 done!
