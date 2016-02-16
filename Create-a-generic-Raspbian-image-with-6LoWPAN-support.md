@@ -57,23 +57,23 @@ sudo chown <your-username> /opt/src/rpi_wpan
 cd /opt/src/rpi_wpan
 ```
 
-* clone Raspberry Pi Linux-Kernel from Github
+* clone Raspberry Pi Linux-Kernel version 4.5 from Github:
 ```
-git clone --depth 1 https://github.com/raspberrypi/linux.git linux-rpi
+git clone --depth 1 https://github.com/raspberrypi/linux.git --branch rpi-4.5.y --single-branch linux-rpi
 ```
 
 * we don't want to mix things between Pi B,B+ and Pi 2B, so just do it again
 ```
-git clone --depth 1 https://github.com/raspberrypi/linux.git linux-rpi2
+git clone --depth 1 https://github.com/raspberrypi/linux.git --branch rpi-4.5.y --single-branch linux-rpi2
 ```
 
 * we also need latest firmware files
 ```
-git clone --depth 1 https://github.com/raspberrypi/firmware.git firmware
+git clone --depth 1 https://github.com/raspberrypi/firmware.git --branch next --single-branch firmware
 ```
 
 * now we should have 3 directories under `/opt/src/rpi_wpan/` namely `firmware`, `linux-rpi`, and `linux-rpi2`
-
+* _Note_: to clone a single branch you need `git` with version > 1.7 (check with `git --version`)
 ###3.2 Configure the Kernel 
 
 #### special steps for for Raspi B and B+
@@ -196,37 +196,40 @@ console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4
 CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm make zImage modules dtbs -j4
 ```
 * you can modify parameter `-j` to match number of cpu cores of your system: the more, the better
-* afterwards compile and install all Kernel modules, running:
-```
-CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=.mods make modules_install
-```
 
 ###3.4 release the Kraken ... aehm Kernels
 
 * plug the SD-card with the prepared Raspbian Image into a card reader of your Linux system
-* likely your system will automount the `boot` and `root` partition somewhere, check where
+  * likely your system will automount the `boot` and `root` partition somewhere, check where
+  * if not, create 2 directories as mount points and mount the partitions, look for new `/dev/sdX{1,2}`
+```
+sudo mkdir -p /tmp/mnt/boot
+sudo mkdir -p /tmp/mnt/root
+sudo mount /dev/sdX1 /tmp/mnt/boot
+sudo mount /dev/sdX2 /tmp/mnt/root
+```
 * first we deploy the Kernel for Pi B and B+
 ```
 cd /opt/src/rpi_wpan/linux-rpi
 sudo cp arch/arm/boot/dts/*.dtb <path/to/boot-mount>/
-sudo cp arch/arm/boot/dts/overlays/*.dtb* <path/to/boot-partition>/overlays
-sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-partition>/kernel.img
+sudo cp arch/arm/boot/dts/overlays/*.dtb* <path/to/boot-mount>/overlays
+sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-mount>/kernel.img
 ```
-* next copy the Kernel modules to the _root_ partition (_not_ boot!):
+* next install the Kernel modules to the _root_ partition (_not_ boot!):
 ```
-sudo cp -r .mods/lib/* <path/to/root-mount>/lib
+sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
 ```
 * now, we copy the Kernel for Pi 2B:
 ```
 cd /opt/src/rpi_wpan/linux-rpi2
 sudo cp arch/arm/boot/dts/*.dtb <path/to/boot-mount>/
-sudo cp arch/arm/boot/dts/overlays/*.dtb* <path/to/boot-partition>/overlays
-sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-partition>/kernel7.img
+sudo cp arch/arm/boot/dts/overlays/*.dtb* <path/to/boot-mount>/overlays
+sudo scripts/mkknlimg arch/arm/boot/zImage <path/to/boot-mount>/kernel7.img
 ```
 * _Note_: the Kernel image name is `kernel7.img`!
-* next copy the Kernel modules for Pi 2B to the _root_ partition (_not_ boot!):
+* next install the Kernel modules again for Pi 2B to the _root_ partition (_not_ boot!):
 ```
-sudo cp -r .mods/lib/* <path/to/root-mount>/lib
+sudo CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm INSTALL_MOD_PATH=<path/to/root-mount> make modules_install
 ```
 * finally we copy the new firmware files to the `root` partition:
 ```
