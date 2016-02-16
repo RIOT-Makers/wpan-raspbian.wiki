@@ -172,7 +172,7 @@ cd /opt/src/rpi_wpan
 
 * clone Raspberry Pi Linux-Kernel version 4.5 from Github:
 ```
-git clone --depth 1 https://github.com/raspberrypi/linux.git \ 
+git clone --depth 1 https://github.com/raspberrypi/linux.git \
     --branch rpi-4.5.y --single-branch linux-rpi
 ```
 
