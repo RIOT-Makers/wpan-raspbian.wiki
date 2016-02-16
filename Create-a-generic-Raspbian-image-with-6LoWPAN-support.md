@@ -148,6 +148,17 @@ sudo cp microship_mrf24j40-overlay.dtb /boot/overlays/.
 
 ###3.3 enable transceiver
 
+* to enable either one of the transceivers add/uncomment line in `/boot/config.txt`
+```
+dtoverlay=openlabs_at86rf233
+```
+* or
+```
+dtoverlay=microship_mrf24j40
+```
+* and reboot, afterwards you should be able to configure a lowpan device using tools see below
+* to check run `ifconfig -a`, you should see a `wpan0` device if successful
+
 ##4 New Linux Kernels for the Pi
 
 ###4.1 Download sources
