@@ -44,7 +44,7 @@ sudo dd if=<path/to/raspbian.img> of=/dev/sdX bs=4M
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
-* done, unplug the Pi, eject the SD card and proceed
+* done, you may proceed ...
 
 ##3 Enable support for IEEE 802.15.4/LoWPAN devices
 
@@ -59,7 +59,7 @@ sudo apt install device-tree-compiler
 
 **openlabs (AT86RF233)**
 
-* create file `openlabs_at86rf233-overlay.dts`
+* create file `at86rf233-overlay.dts`
 ```
 /dts-v1/;
 /plugin/;
@@ -96,16 +96,17 @@ sudo apt install device-tree-compiler
         };
 };
 ```
-* compile _dst_ file and copy to `/boot/overlays`
+* compile _dst_ file and copy _dtb_ to `/boot/overlays`
 ```
-dtc -@ -O dtb -o openlabs_at86rf233-overlay.dtb openlabs_at86rf233-overlay.dts
-sudo cp openlabs_at86rf233-overlay.dtb /boot/overlays/.
+dtc -@ -O dtb -o at86rf233-overlay.dtb at86rf233-overlay.dts
+sudo cp /boot/overlays/at86rf233-overlay.dtb /boot/overlays/at86rf233-overlay.dtb.org
+sudo cp at86rf233-overlay.dtb /boot/overlays/.
 ```
 * plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
 
 **microchip (MRF24J40MA)**
 
-* create file `microchip_mrf24j40-overlay.dts`
+* create file `mrf24j40-overlay.dts`
 ```
 /dts-v1/;
 /plugin/;
@@ -141,8 +142,8 @@ sudo cp openlabs_at86rf233-overlay.dtb /boot/overlays/.
 ```
 * compile _dst_ file and copy to `/boot/overlays`
 ```
-dtc -@ -O dtb -o microchip_mrf24j40-overlay.dtb microchip_mrf24j40-overlay.dts
-sudo cp microchip_mrf24j40-overlay.dtb /boot/overlays/.
+dtc -@ -O dtb -o mrf24j40-overlay.dtb mrf24j40-overlay.dts
+sudo cp mrf24j40-overlay.dtb /boot/overlays/.
 ```
 * plug microchip transceiver onto pinout interface of Raspberry Pi: TODO include image
 
@@ -160,6 +161,8 @@ dtoverlay=microchip_mrf24j40
 * to check run `ifconfig -a`, you should see a `wpan0` device if successful
 
 ##4 New Linux Kernels for the Pi
+
+As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine.
 
 ###4.1 Download sources
 
