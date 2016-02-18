@@ -122,7 +122,7 @@ radvd -c
 sudo radvd -d 5 -m stderr -n
 ```
 
-## other stuff
+## Other stuff
 
 * to manually send _neighbor solicitation_ (NS) or _router solicitation_ (RS) messages install `ndisc6`
 ```
