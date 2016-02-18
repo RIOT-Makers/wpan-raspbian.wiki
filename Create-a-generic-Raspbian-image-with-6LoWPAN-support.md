@@ -116,7 +116,7 @@ sudo apt install device-tree-compiler
 	};
 };
 ```
-* this is a modified version of the [original overlay](https://github.com/raspberrypi/linux/blob/rpi-4.5.y/arch/arm/boot/dts/overlays/at86rf233-overlay.dts), it simply changes the _SPI frequency_ to 3MHz
+* this is a modified version of the [original overlay](https://github.com/raspberrypi/linux/blob/rpi-4.5.y/arch/arm/boot/dts/overlays/at86rf233-overlay.dts), it simply changes the _spi-max-frequency_ from 6MHz to 3MHz
 * compile _dst_ file and copy _dtb_ to `/boot/overlays`
 ```
 dtc -@ -O dtb -o at86rf233-overlay.dtb at86rf233-overlay.dts
