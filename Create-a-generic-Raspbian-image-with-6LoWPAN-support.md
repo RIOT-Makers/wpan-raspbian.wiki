@@ -64,38 +64,59 @@ sudo apt install device-tree-compiler
 /dts-v1/;
 /plugin/;
 
+/* Overlay for Atmel AT86RF233 IEEE 802.15.4 WPAN transceiver on spi0.0 */
+
 / {
-	compatible = "bcrm,bcm2708";
+	compatible = "brcm,bcm2835", "brcm,bcm2836", "brcm,bcm2708", "brcm,bcm2709";
 
-        fragment@0 {
-                target = <&spi0>;
-                __overlay__ {
-                        #address-cells = <1>;
-                        #size-cells = <0>;
-                        status = "okay";
+	fragment@0 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
 
-  			at86rf233@0 {
-    				compatible = "atmel,at86rf233";
-    				reg = <0>;
-    				interrupts = <23 4>;
-    				interrupt-parent = <&gpio>;
-    				reset-gpio = <&gpio 24 1>;
-    				sleep-gpio = <&gpio 25 1>;
-    				spi-max-frequency = <6000000>;
-    				xtal-trim = /bits/ 8 <0x0F>;
-  			};
+			status = "okay";
 
-                        spidev@0 {
-                                status = "disabled";
-                        };
+			spidev@0{
+				status = "disabled";
+			};
 
-                        spidev@1 {
-                                status = "disabled";
-                        };
-                };
-        };
+			lowpan0: at86rf233@0 {
+				compatible = "atmel,at86rf233";
+				reg = <0>;
+				interrupt-parent = <&gpio>;
+				interrupts = <23 4>; /* active high */
+				reset-gpio = <&gpio 24 1>;
+				sleep-gpio = <&gpio 25 1>;
+				spi-max-frequency = <3000000>;
+				xtal-trim = /bits/ 8 <0xf>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&gpio>;
+		__overlay__ {
+			lowpan0_pins: lowpan0_pins {
+				brcm,pins = <23 24 25>;
+				brcm,function = <0 1 1>; /* in out out */
+			};
+		};
+	};
+
+	__overrides__ {
+		interrupt = <&lowpan0>, "interrupts:0",
+			<&lowpan0_pins>, "brcm,pins:0";
+		reset     = <&lowpan0>, "reset-gpio:4",
+			<&lowpan0_pins>, "brcm,pins:4";
+		sleep     = <&lowpan0>, "sleep-gpio:4",
+			<&lowpan0_pins>, "brcm,pins:8";
+		speed     = <&lowpan0>, "spi-max-frequency:0";
+		trim      = <&lowpan0>, "xtal-trim.0";
+	};
 };
 ```
+* this is a modified version of the [original overlay](https://github.com/raspberrypi/linux/blob/rpi-4.5.y/arch/arm/boot/dts/overlays/at86rf233-overlay.dts), it simply changes the _SPI frequency_ to 3MHz
 * compile _dst_ file and copy _dtb_ to `/boot/overlays`
 ```
 dtc -@ -O dtb -o at86rf233-overlay.dtb at86rf233-overlay.dts
