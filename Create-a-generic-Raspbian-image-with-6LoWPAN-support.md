@@ -168,7 +168,7 @@ git clone https://github.com/raspberrypi/tools.git
 * change directory to `/opt/src/raspi-wpan/linux-rpi`
 * initials Kernel configuration with:
 ```
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2835_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
 ```
 
 #### steps specific to Raspi 2B
