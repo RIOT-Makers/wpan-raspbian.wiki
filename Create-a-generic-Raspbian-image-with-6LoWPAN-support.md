@@ -64,7 +64,7 @@ sudo apt install device-tree-compiler
 
 **microchip (MRF24J40MA)**
 
-* create file `mrf24j40-overlay.dts`
+* create file `mrf24j40ma-overlay.dts`
 ```
 /dts-v1/;
 /plugin/;
@@ -100,7 +100,7 @@ sudo apt install device-tree-compiler
 ```
 * compile _dst_ file and copy to `/boot/overlays`
 ```
-dtc -@ -O dtb -o mrf24j40-overlay.dtb mrf24j40-overlay.dts
+dtc -@ -O dtb -o mrf24j40ma-overlay.dtb mrf24j40ma-overlay.dts
 sudo cp mrf24j40-overlay.dtb /boot/overlays/.
 ```
 * plug microchip transceiver onto pinout interface of Raspberry Pi: TODO include image
