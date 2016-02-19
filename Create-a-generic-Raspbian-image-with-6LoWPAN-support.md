@@ -113,7 +113,7 @@ dtoverlay=at86rf233
 ```
 * or
 ```
-dtoverlay=mmrf24j40
+dtoverlay=mrf24j40ma
 ```
 * and reboot, afterwards you should be able to configure a lowpan device using tools see below
 * to check run `ifconfig -a`, you should see a `wpan0` device if successful
