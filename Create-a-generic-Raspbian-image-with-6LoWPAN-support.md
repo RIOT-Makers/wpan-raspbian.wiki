@@ -59,71 +59,8 @@ sudo apt install device-tree-compiler
 
 **openlabs (AT86RF233)**
 
-* create file `at86rf233-overlay.dts`
-```
-/dts-v1/;
-/plugin/;
-
-/* Overlay for Atmel AT86RF233 IEEE 802.15.4 WPAN transceiver on spi0.0 */
-
-/ {
-	compatible = "brcm,bcm2835", "brcm,bcm2836", "brcm,bcm2708", "brcm,bcm2709";
-
-	fragment@0 {
-		target = <&spi0>;
-		__overlay__ {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			status = "okay";
-
-			spidev@0{
-				status = "disabled";
-			};
-
-			lowpan0: at86rf233@0 {
-				compatible = "atmel,at86rf233";
-				reg = <0>;
-				interrupt-parent = <&gpio>;
-				interrupts = <23 4>; /* active high */
-				reset-gpio = <&gpio 24 1>;
-				sleep-gpio = <&gpio 25 1>;
-				spi-max-frequency = <3000000>;
-				xtal-trim = /bits/ 8 <0xf>;
-			};
-		};
-	};
-
-	fragment@1 {
-		target = <&gpio>;
-		__overlay__ {
-			lowpan0_pins: lowpan0_pins {
-				brcm,pins = <23 24 25>;
-				brcm,function = <0 1 1>; /* in out out */
-			};
-		};
-	};
-
-	__overrides__ {
-		interrupt = <&lowpan0>, "interrupts:0",
-			<&lowpan0_pins>, "brcm,pins:0";
-		reset     = <&lowpan0>, "reset-gpio:4",
-			<&lowpan0_pins>, "brcm,pins:4";
-		sleep     = <&lowpan0>, "sleep-gpio:4",
-			<&lowpan0_pins>, "brcm,pins:8";
-		speed     = <&lowpan0>, "spi-max-frequency:0";
-		trim      = <&lowpan0>, "xtal-trim.0";
-	};
-};
-```
-* this is a modified version of the [original overlay](https://github.com/raspberrypi/linux/blob/rpi-4.5.y/arch/arm/boot/dts/overlays/at86rf233-overlay.dts), it simply changes the _spi-max-frequency_ from 6MHz to 3MHz
-* compile _dst_ file and copy _dtb_ to `/boot/overlays`
-```
-dtc -@ -O dtb -o at86rf233-overlay.dtb at86rf233-overlay.dts
-sudo cp /boot/overlays/at86rf233-overlay.dtb /boot/overlays/at86rf233-overlay.dtb.org
-sudo cp at86rf233-overlay.dtb /boot/overlays/.
-```
-* plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
+* there is an existing overlay for this transceiver shipped with Raspbian, should be here: `/boot/overlays/at86rf233-overlay.dtb`
+* so just plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
 
 **microchip (MRF24J40MA)**
 
@@ -172,14 +109,18 @@ sudo cp mrf24j40-overlay.dtb /boot/overlays/.
 
 * to enable either one of the transceivers add/uncomment line in `/boot/config.txt`
 ```
-dtoverlay=openlabs_at86rf233
+dtoverlay=at86rf233
 ```
 * or
 ```
-dtoverlay=microchip_mrf24j40
+dtoverlay=mmrf24j40
 ```
 * and reboot, afterwards you should be able to configure a lowpan device using tools see below
 * to check run `ifconfig -a`, you should see a `wpan0` device if successful
+* if you have any trouble sending or receiving data with any of these transceivers:
+  * use sniffer such as `tshark`, if you see corrupted IEEE 802.15.4 frames or checksum fail for its payload, you likely have to adapt (lower) SPI speed in `/boot/config.txt`
+  * for instance the Atmel was very unstable at 4-6MHz, but with 3MHz it worked fine 
+  * so modify overlay to `dtoverlay=at86rf233,speed=3000000`
 
 ##4 New Linux Kernels for the Pi
 
