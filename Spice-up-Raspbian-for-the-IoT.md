@@ -34,7 +34,7 @@ sudo chmod +x /usr/local/sbin/*
 ```
 * afterwards copy files for _systemd_ integration
 ```
-sudo cp etc/default/lowpan
+sudo cp etc/default/lowpan /etc/default/.
 sudo cp etc/systemd/system/lowpan.service /etc/systemd/system/.
 ```
 * modify _channel_ and _pan id_ in `/etc/default/lowpan` as needed
