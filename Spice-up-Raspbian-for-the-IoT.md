@@ -29,7 +29,7 @@ cd wpan-raspbian
 ```
 * next copy some helper (shell) scripts to a well-known location:
 ```
-sudo cp -r usr/local/sbin /usr/local/sbin/.
+sudo cp -r usr/local/sbin/* /usr/local/sbin/.
 sudo chmod +x /usr/local/sbin/*
 ```
 * afterwards copy files for _systemd_ integration
