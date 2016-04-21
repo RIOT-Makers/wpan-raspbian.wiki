@@ -63,9 +63,8 @@ Now we can finally install the router advertisement daemon for IPv6. At time of 
 * same, same but different we start by getting the source code and run initial configuration:
 ```
 cd /opt/src
-git clone https://github.com/smlng/radvd.git radvd.smlng
-cd radvd.smlng
-git checkout pr_6lowpan
+git clone https://github.com/linux-wpan/radvd.git -b 6lowpan
+cd radvd
 ./autogen.sh
 ./configure --prefix=/usr/local --sysconfdir=/etc --mandir=/usr/share/man
 ```
