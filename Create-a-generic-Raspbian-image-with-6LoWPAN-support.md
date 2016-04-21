@@ -286,6 +286,7 @@ The drawback with these approaches is, that you likely loose _device tree overla
 * fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
 * clone _wpan-tools_ from Github, we'll put everything into `/opt/src`, todo so:
 ```
+sudo apt install git
 sudo mkdir /opt/src
 sudo chown pi /opt/src
 cd /opt/src
