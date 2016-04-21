@@ -48,14 +48,9 @@ sudo apt-get update && sudo apt-get upgrade
 
 ##3 Enable support for IEEE 802.15.4/LoWPAN devices
 
-###3.1 requirements
 
-* install device tree compiler `dtc`:
-```
-sudo apt install device-tree-compiler
-```
 
-###3.2 transceiver specific device tree overlays 
+###3.1 transceiver specific device tree overlays 
 
 **openlabs (AT86RF233)**
 
@@ -63,6 +58,13 @@ sudo apt install device-tree-compiler
 * so just plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
 
 **microchip (MRF24J40MA)**
+
+Currently, there is no overlay for this transceiver available by default on Raspian, yet. So you need to build and install one yourself. But hey, that's pretty easy - no worries - just follow these steps: 
+
+* install device tree compiler `dtc`:
+```
+sudo apt install device-tree-compiler
+```
 
 * create file `mrf24j40ma-overlay.dts`
 ```
@@ -123,6 +125,8 @@ dtoverlay=mrf24j40ma
   * so modify overlay to `dtoverlay=at86rf233,speed=3000000`
 
 ##4 New Linux Kernels for the Pi
+
+_NOTE_: building your own Linux Kernel for the Pi is fully _optional_. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway.
 
 As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine.
 
