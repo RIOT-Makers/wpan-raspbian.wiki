@@ -93,7 +93,7 @@ interface lowpan0
         AdvRouterAddr on;
     };
 
-    abro fe80::a:b:c:d/64
+    abro fe80::a:b:c:d
     {
         AdvVersionLow 10;
         AdvVersionHigh 2;
