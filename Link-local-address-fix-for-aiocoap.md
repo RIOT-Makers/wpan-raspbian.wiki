@@ -14,7 +14,7 @@ python3 setup.py build
 sudo python3 setup.py install
 ```
 
-3. Build install fixed `aiocoap` modulef for Python:
+3. Build install fixed `aiocoap` module for Python:
 ```
 cd /opt/src/aiocoap
 python3 setup.py build
