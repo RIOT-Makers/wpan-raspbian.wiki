@@ -34,7 +34,7 @@ sudo dd if=<path/to/raspbian.img> of=/dev/sdX bs=4M
   * login into the Pi with _user_ `pi` and password `raspberry`
   * desktop GUI should login automatically
   * _Note_: standard keyboard layout is _english_ so beware `y` and `z`!
-* first some initial configurations, run `sudo rasps-config` (open terminal in desktop GUI), and:
+* first some initial configurations, run `sudo raspi-config` (open terminal in desktop GUI), and:
   * expand filesystem
   * change default password
   * fix keyboard layout, locals and timezone
