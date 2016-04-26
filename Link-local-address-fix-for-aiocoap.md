@@ -18,7 +18,7 @@ sudo python3 setup.py install
 ```
 cd /opt/src/aiocoap
 python3 setup.py build
-sudo python3 setup install
+sudo python3 setup.py install
 ```
 
 This should to the trick, try modify `clientGET.py` using a link local address with interface (`[fe80::a:b:c:d%ifname]`).
