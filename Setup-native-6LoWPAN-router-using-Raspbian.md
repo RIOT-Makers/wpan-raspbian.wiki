@@ -107,7 +107,11 @@ interface lowpan0
   * or use [this shell script](http://www.hznet.de/tools/generate-rfc4193-addr)
 * also replace the IP address in the ABRO section with the link local address of the lowpan interface.
 * _Note_: the _openlabs_ and _microship_ transceivers both generate a new, random LLADDR on every boot. To fix the address have a look at our other [guide](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Spice-up-Raspbian-for-the-IoT#systemd-lowpan) and the [README.md](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/README.md).
-* _Note_: set `AdvOnLink off` otherwise the prefix will not be used for stateless address autoconfiguration, see [RFC 6775, section 5.4](https://tools.ietf.org/html/rfc6775#section-5.4) 
+* _Note_: set `AdvOnLink off` otherwise the prefix will not be used for stateless address auto configuration, see [RFC 6775, section 5.4](https://tools.ietf.org/html/rfc6775#section-5.4) 
+* finally you have to enable forwarding for IPv6 interfaces
+```
+# echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
+```
 
 ## Testing
 
