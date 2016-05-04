@@ -110,7 +110,7 @@ interface lowpan0
 * _Note_: set `AdvOnLink off` otherwise the prefix will not be used for stateless address auto configuration, see [RFC 6775, section 5.4](https://tools.ietf.org/html/rfc6775#section-5.4) 
 * finally you have to enable forwarding for IPv6 interfaces
 ```
-# echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
+sudo sh -c "echo 1 > /proc/sys/net/ipv6/conf/all/forwarding"
 ```
 
 ## Testing
