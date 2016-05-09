@@ -117,6 +117,10 @@ sudo ip addr add fd00:1:2:3:a:b:c:d/64 dev lowpan0
 ```
 sudo sh -c "echo 1 > /proc/sys/net/ipv6/conf/all/forwarding"
 ```
+* to set this permanently, i.e., after reboot, modify `/etc/sysctl.conf` and set:
+```
+net.ipv6.conf.all.forwarding=1
+```
 
 ## Testing
 
