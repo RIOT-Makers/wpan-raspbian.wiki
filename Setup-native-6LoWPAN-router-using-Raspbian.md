@@ -113,7 +113,7 @@ interface lowpan0
 sudo ip addr add fd00:1:2:3:a:b:c:d/64 dev lowpan0
                  <-prefix->:<-EUI->
 ```
-* finally you have to enable forwarding for IPv6 interfaces
+* finally you have to enable forwarding for IPv6 interfaces, otherwise Linux will not send _Neighbor Advertisements_ with the router flag set. Hence, RIOT will drop the Pi from its router list and communication via non-link-local address will cease to function. **TL;DR**: enable forwarding on Pi, or it wont work! See [RFC 4861, 7.2.4](https://tools.ietf.org/html/rfc4861)
 ```
 sudo sh -c "echo 1 > /proc/sys/net/ipv6/conf/all/forwarding"
 ```
