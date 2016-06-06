@@ -139,16 +139,16 @@ sudo chown <your-username> /opt/src/rpi_wpan
 cd /opt/src/rpi_wpan
 ```
 
-* clone Raspberry Pi Linux-Kernel version 4.5 from Github:
+* clone Raspberry Pi Linux-Kernel version 4.7 from Github:
 ```
 git clone --depth 1 https://github.com/raspberrypi/linux.git \
-    --branch rpi-4.5.y --single-branch linux-rpi
+    --branch rpi-4.7.y --single-branch linux-rpi
 ```
 
-* we don't want to mix things between Pi B,B+ and Pi 2B, so just do it again
+* we don't want to mix things between Pi B,B+ and Pi 2B/3B, so just do it again
 ```
 git clone --depth 1 https://github.com/raspberrypi/linux.git \
-    --branch rpi-4.5.y --single-branch linux-rpi2
+    --branch rpi-4.7.y --single-branch linux-rpi2
 ```
 
 * we also need latest firmware files
@@ -179,7 +179,7 @@ export PATH=/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
 ```
 
-#### steps specific to Raspi 2B
+#### steps specific to Raspi 2B and 3B
 * change directory to `/opt/src/raspi-wpan/linux-rpi2`
 * initials Kernel configuration with:
 ```
