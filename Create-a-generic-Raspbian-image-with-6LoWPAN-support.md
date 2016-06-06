@@ -159,7 +159,7 @@ git clone --depth 1 https://github.com/raspberrypi/firmware.git \
 
 * and finally the build tools with the right arm gcc compiler:
 ```
-git clone https://github.com/raspberrypi/tools.git
+git clone --depth 1 https://github.com/raspberrypi/tools.git
 ```
 
 * now we should have 4 directories under `/opt/src/rpi_wpan` namely `firmware`, `linux-rpi`, `linux-rpi2`, and `tools`
@@ -170,6 +170,10 @@ git clone https://github.com/raspberrypi/tools.git
 #### steps for Raspi B and B+
 
 * change directory to `/opt/src/raspi-wpan/linux-rpi`
+* set `PATH` environment variable for tools (if you running 32Bit system, omit suffix `-x64`):
+```
+export PATH=/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64:/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/:$PATH
+```
 * initials Kernel configuration with:
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
