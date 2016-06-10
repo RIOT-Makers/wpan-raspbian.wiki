@@ -1,4 +1,4 @@
-# Setup native 6LoWPAN router using Raspbian
+# Setup native 6LoWPAN router using Raspbian and RADVD
 
 ## Objectives
 
