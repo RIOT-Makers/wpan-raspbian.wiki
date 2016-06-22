@@ -2,10 +2,11 @@
 
 ##1.  Objectives
 
-This guide shows how to create a modified Raspbian Image that supports 6LoWPAN and runs on any variant of the Raspberry Pi, namely B, B+, and 2B. Step-by-step we will do the following:
+This guide shows how to create a modified Raspbian Image that supports 6LoWPAN and runs on any variant of the Raspberry Pi, namely B, B+, 2B, and 3B. Step-by-step we will do the following:
 
 * prepare an initial Raspbian image for any Raspberry Pi
-* configure and build Linux Kernels for Pi B,B+, and 2B
+* [optionally configure and build Linux Kernels for Pi B,B+, and 2B]
+* _Note_: for the new Pi 3B, you have to build a custom Kernel v4.7.y
 * install these WPAN capable Kernels into Raspbian
 * install WPAN tools and configure 6LoWPAN devices
 
@@ -126,7 +127,9 @@ dtoverlay=mrf24j40ma
 
 ##4 New Linux Kernels for the Pi
 
-_NOTE_: building your own Linux Kernel for the Pi is fully _optional_. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway.
+_NOTE_: building your own Linux Kernel for the Pi is fully _optional_ for Pi 1 and 2. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway.
+
+_NOTE_: for the new Pi 3B this is currently mandatory.
 
 As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine.
 
