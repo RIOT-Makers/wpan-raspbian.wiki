@@ -127,11 +127,20 @@ dtoverlay=mrf24j40ma
 
 ##4 New Linux Kernels for the Pi
 
-_NOTE_: building your own Linux Kernel for the Pi is fully _optional_ for Pi 1 and 2. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway.
+**NOTE**: for the new _Raspberry Pi 3B_ these steps are currently mandatory.
 
-_NOTE_: for the new Pi 3B this is currently mandatory.
+Otherwise building your own Linux Kernel for the Pi is fully _optional_ for Pi 1 and 2. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway. 
 
-As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine.
+As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine. The following software tools are required:
+
+* Ncurses, development version, for Kernel configuration
+* GCC compiler (_arm-linux-gnueabi_) for ARMv6/7 CPUs 
+
+If you are running a _Debian_ based Linux, use the following command to install required packages:
+
+```
+sudo apt-get install libncurses5-dev gcc-arm-linux-gnueabi
+```
 
 ###4.1 Download sources
 
