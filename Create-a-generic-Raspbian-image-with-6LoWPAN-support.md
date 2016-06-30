@@ -55,7 +55,7 @@ sudo apt-get update && sudo apt-get upgrade
 
 **openlabs (AT86RF233)**
 
-* there is an existing overlay for this transceiver shipped with Raspbian, should be here: `/boot/overlays/at86rf233-overlay.dtb` or `/boot/overlays/at86rf233-overlay.dtbo`
+* there is an existing overlay for this transceiver shipped with Raspbian, should be here: `/boot/overlays/at86rf233-overlay.dtb` or `/boot/overlays/at86rf233.dtbo`
 * so just plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
 
 **microchip (MRF24J40MA)**
