@@ -12,7 +12,7 @@ sudo apt install vim screen htop cmake
 ```
 * some Python add ons 
 ```
-sudo apt install virtualenv python-dev-all python-pip python3-pip
+sudo apt install virtualenv python-all-dev python-pip python3-pip
 ```
 
 ## Systemd lowpan
