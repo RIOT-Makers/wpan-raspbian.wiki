@@ -13,9 +13,8 @@ In order to install latest version of `radvd` we first have to install some depe
 
 ### flex
 
-Download, build and install a recent version of `flex` as follows (as before, everything goes into `opt`).
+Download, build and install a recent version of `flex` as follows (as before, everything goes into `opt`). _Note_: The version of `flex` in Raspbian is _2.5.36_ and is not supported by `radvd` - at least the latter does not compile.
 
-* _Note_: in the latest flex release (2.6.0) there is cyclic dependency between _flex_ and _bison_. To solve this first install bison via _apt_ build and install flex and bison from source, then remove bison via _apt_ again. 
 ```
 sudo apt install bison
 ```
@@ -37,28 +36,9 @@ sudo apt remove bison
 
 * that's it, step 1 done!
 
-### bison
-
-Next on our list is a new version of `bison`, it depends on `flex` so make sure you successfully installed in the previous step!
-
-* again we start by downloading and configuring the latest stable `bison` release:
-```
-cd /opt/src
-wget http://ftp.gnu.org/gnu/bison/bison-3.0.tar.gz
-tar xzf bison-3.0.tar.gz
-cd bison-3.0
-./configure
-```
-* if `configure` succeeds without errors and all dependencies are matched, build and install:
-```
-make
-sudo make install
-```
-* that's it, step 2 done!
-
 ### radvd
 
-Now we can finally install the router advertisement daemon for IPv6. At time of writing this there were some issues with `radvd` using LoWPAN devices running a recent Linux. So we have to use a patched fork of the original repository for now.
+Now we can install the router advertisement daemon for IPv6. At time of writing this there were some issues with `radvd` using LoWPAN devices running a recent Linux. So we have to use a patched fork of the original repository for now.
 
 * same, same but different we start by getting the source code and run initial configuration:
 ```
@@ -73,7 +53,7 @@ cd radvd
 make
 sudo make install
 ```
-* that's it -- finally, step 3  done!
+* that's it -- step 2  done!
 
 ## Configure 6LR
 
