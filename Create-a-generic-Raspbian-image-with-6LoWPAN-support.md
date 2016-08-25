@@ -127,9 +127,9 @@ dtoverlay=mrf24j40ma
 
 ##4 New Linux Kernels for the Pi
 
-**NOTE**: for the new _Raspberry Pi 3B_ these steps are currently mandatory.
+**NOTE**: for the latest Raspbian and its Linux-Kernel v4.4.x these steps are mandatory, as the 802.15.4 transceivers are not working correctly. Hopefully, this issue will be fixed in the next release.
 
-Otherwise building your own Linux Kernel for the Pi is fully _optional_ for Pi 1 and 2. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway. 
+Otherwise building your own Linux Kernel for the Pi is typically fully _optional_. Really you must _not_ do that if you simply want to test stuff! However, if you still want to ... here is how to do it anyway. 
 
 As the Pi has not the fastest CPU we opt for _cross compiling_ a new Linux kernel; so unplug the Pi, eject the SD card and put it into a card reader of a more powerful machine. The following software tools are required:
 
