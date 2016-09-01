@@ -287,7 +287,22 @@ sudo cp -r hardfp/opt/* <path/to/root-mount>/opt
 ```
 * that's it, now unmount both partitions an eject the Raspbian SD-card
 
-###4.5 Cutting edge Kernels
+###4.5 Prevent Kernel Upgrades
+
+To ensure that your custom kernel will not be overwritten by some system upgrade when running
+```
+sudo apt-get update && sudo apt-get upgrade
+```
+
+You should mark the kernel and bootloader packages as `hold` using the following commands:
+```
+sudo apt-mark hold raspberrypi-kernel
+sudo apt-mark hold raspberrypi-bootloader
+```
+
+This should do the trick, but still be carefull when upgrading check the package list first!
+
+###4.6 Cutting edge Kernels
 
 If you want to have (or need) an even newer Linux kernel with the latest 6LoWPAN development state, you have to compile from the `bluetooth-next` Kernel branch. There are already some guides to help you out on that, so we don't want to rewrite this here again. Check the following links, they should get you started:
 
