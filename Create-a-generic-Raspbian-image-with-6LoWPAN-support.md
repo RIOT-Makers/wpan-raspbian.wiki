@@ -16,7 +16,7 @@ This guide shows how to create a modified Raspbian Image that supports 6LoWPAN a
 * First, we need the latest Raspbian Image, download [here](https://www.raspberrypi.org/downloads/raspbian/)
 * there are 2 variants, namely _Raspbian Jessie_ and _Raspbian Jessie Lite_, choose wisely:
   * if your Pi will be a server and a shell is all you need, go for the _lite_ version
-  * if you need a full fledged desktop GUI, e.g. with web browser, take standard Raspian
+  * if you need a full fledged desktop GUI, e.g. with web browser, take standard Raspbian
 * under the hood they are basically the same, no worries here!
 * Second, we need to write the Image to a SDcard, OS specific guides are available [here](https://www.raspberrypi.org/documentation/installation/installing-images/)
 * for the impatient, it boils down to this:
@@ -27,7 +27,7 @@ sudo dd if=<path/to/raspbian.img> of=/dev/rdisk<N> bs=1m
 sudo dd if=<path/to/raspbian.img> of=/dev/sdX bs=4M 
 ```
 
-* but a take a look at the guides!
+* but, take a look at the guides!
 
 ###2.2 Preconfigure Raspbian
 
