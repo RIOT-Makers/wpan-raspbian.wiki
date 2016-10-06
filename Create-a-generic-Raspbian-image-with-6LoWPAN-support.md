@@ -184,7 +184,7 @@ git clone --depth 1 https://github.com/raspberrypi/tools.git
 * change directory to `/opt/src/raspi-wpan/linux-rpi`
 * set `PATH` environment variable for tools (if you running 32Bit system, omit suffix `-x64`):
 ```
-export PATH=/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64:/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/:$PATH
+export PATH=/opt/src/raspi-wpan/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64:/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/:$PATH
 ```
 * initials Kernel configuration with:
 ```
