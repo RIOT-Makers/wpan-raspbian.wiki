@@ -181,10 +181,10 @@ git clone --depth 1 https://github.com/raspberrypi/tools.git
 
 #### steps for Raspi B and B+
 
-* change directory to `/opt/src/raspi-wpan/linux-rpi`
+* change directory to `/opt/src/rpi_wpan/linux-rpi`
 * set `PATH` environment variable for tools (if you running 32Bit system, omit suffix `-x64`):
 ```
-export PATH=/opt/src/raspi-wpan/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64:/opt/src/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/:$PATH
+export PATH=/opt/src/rpi_wpan/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64:/opt/src/rpi_wpan/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/:$PATH
 ```
 * initials Kernel configuration with:
 ```
@@ -192,7 +192,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
 ```
 
 #### steps specific to Raspi 2B and 3B
-* change directory to `/opt/src/raspi-wpan/linux-rpi2`
+* change directory to `/opt/src/rpi_wpan/linux-rpi2`
 * initials Kernel configuration with:
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
