@@ -104,8 +104,11 @@ sudo apt install device-tree-compiler
 dtc -@ -O dtb -o mrf24j40ma.dtbo mrf24j40ma-overlay.dts
 sudo cp mrf24j40ma.dtbo /boot/overlays/.
 ```
-* plug microchip transceiver onto pinout interface of Raspberry Pi
+* plug microchip transceiver onto pinout interface of Raspberry Pi. _Note_ with the overlay above, you have to connect `RESET` with pin 1 (alt.Reset) on the Pi pinout. 
 ![](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/doc/mrf24j40ma_rpi_connect.png)
+
+* Alternatively, you can apply the [patch](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/patch/0001-drivers-mrf24j40-add-support-for-reset-and-wake-gpio.patch) to Raspberry Pi Linux-Kernel 4.7.y and use the device-tree overlay provided [here](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/boot/overlays/mrf24j40ma-overlay.dts). Before you compile the Kernel (see 4.) copy the `dst` file to `arch/arm/boot/dts/overlays`, this way it will be compiled together with the Kernel.
+Using the patch and this overlay allows for a simplified connection scheme, see figure above, and use only the pins/GPIOs in the pink box.
 
 ###3.3 enable transceiver
 
