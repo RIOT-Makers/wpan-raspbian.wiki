@@ -49,8 +49,6 @@ sudo apt-get update && sudo apt-get upgrade
 
 ##3 Enable support for IEEE 802.15.4/LoWPAN devices
 
-
-
 ###3.1 transceiver specific device tree overlays 
 
 **openlabs (AT86RF233)**
@@ -106,7 +104,8 @@ sudo apt install device-tree-compiler
 dtc -@ -O dtb -o mrf24j40ma.dtbo mrf24j40ma-overlay.dts
 sudo cp mrf24j40ma.dtbo /boot/overlays/.
 ```
-* plug microchip transceiver onto pinout interface of Raspberry Pi: TODO include image
+* plug microchip transceiver onto pinout interface of Raspberry Pi
+![](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/doc/mrf24j40ma_rpi_connect.png)
 
 ###3.3 enable transceiver
 
