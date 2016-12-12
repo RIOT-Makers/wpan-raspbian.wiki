@@ -46,10 +46,10 @@ sudo systemctl enable lowpan.service
 * you can check if everything works as expected by running
 ```
 sudo systemctl start lowpan.service
-ifconfig
+ip link
 # ^^^^ you should see a lowpan0 device, and wpan0
 sudo systemctl stop lowpan.service
-ifconfig
+ip link
 # ^^^^ lowpan0 device should be gone, only wpan0 
 ```
 * have a look at the [README](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/README.md) for details
