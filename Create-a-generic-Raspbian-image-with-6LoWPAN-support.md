@@ -121,7 +121,7 @@ dtoverlay=at86rf233
 dtoverlay=mrf24j40ma
 ```
 * and reboot, afterwards you should be able to configure a lowpan device using tools see below
-* to check run `ifconfig -a`, you should see a `wpan0` device if successful
+* to check run `ip link`, you should see a `wpan0` device if successful
 * if you have any trouble sending or receiving data with any of these transceivers:
   * use sniffer such as `tshark`, if you see corrupted IEEE 802.15.4 frames or checksum fail for its payload, you likely have to adapt (lower) SPI speed in `/boot/config.txt`
   * for instance the Atmel was very unstable at 4-6MHz, but with 3MHz it worked fine 
