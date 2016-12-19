@@ -31,7 +31,6 @@ cd flex-2.6.0
 ```
 make
 sudo make install
-sudo apt remove bison
 ```
 
 * that's it, step 1 done!
