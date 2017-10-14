@@ -61,7 +61,7 @@ sudo apt-get update && sudo apt-get upgrade
 #### openlabs (AT86RF233)
 
 * there is an existing overlay for this transceiver shipped with Raspbian, should be here: `/boot/overlays/at86rf233-overlay.dtb` or `/boot/overlays/at86rf233.dtbo`
-* so just plug openlabs transceiver onto pinout interface of Raspberry Pi: TODO include image
+* so just plug openlabs transceiver onto pinout interface of Raspberry Pi, see pinout image below.
 
 #### microchip (MRF24J40MA)
 
@@ -159,17 +159,19 @@ sudo chown <your-username> /opt/src/rpi_wpan
 cd /opt/src/rpi_wpan
 ```
 
-* clone Raspberry Pi Linux-Kernel version 4.7 from Github:
+* clone Raspberry Pi Linux-Kernel version 4.14 from Github:
 ```
 git clone --depth 1 https://github.com/raspberrypi/linux.git \
-    --branch rpi-4.7.y --single-branch linux-rpi
+    --branch rpi-4.14.y --single-branch linux-rpi
 ```
 
 * we don't want to mix things between Pi B,B+ and Pi 2B/3B, so just do it again
 ```
 git clone --depth 1 https://github.com/raspberrypi/linux.git \
-    --branch rpi-4.7.y --single-branch linux-rpi2
+    --branch rpi-4.14.y --single-branch linux-rpi2
 ```
+
+* _Note_: if you don't need a Raspberry Pi version agnostic image (i.e., runs on any Pi), you can build only one Kernel either for the Pi1 _or_ Pi 2 and 3.
 
 * we also need latest firmware files
 ```
@@ -182,10 +184,13 @@ git clone --depth 1 https://github.com/raspberrypi/firmware.git \
 git clone --depth 1 https://github.com/raspberrypi/tools.git
 ```
 
-* now we should have 4 directories under `/opt/src/rpi_wpan` namely `firmware`, `linux-rpi`, `linux-rpi2`, and `tools`
+* now we should have 4 (or 3, if you only build 1 Kernel) directories under `/opt/src/rpi_wpan` namely `firmware`, `linux-rpi`, `linux-rpi2`, and `tools`
+
 * _Note_: to clone a single branch you need `git` with version > 1.7 (check with `git --version`)
 
 ### 4.2 Configure the Kernel 
+
+Again, if you only want to use the Raspbian image for a certain Pi version, you may configure and build only 1 Kernel.
 
 #### steps for Raspi B and B+
 
@@ -200,6 +205,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
 ```
 
 #### steps specific to Raspi 2B and 3B
+
 * change directory to `/opt/src/rpi_wpan/linux-rpi2`
 * initials Kernel configuration with:
 ```
@@ -322,8 +328,8 @@ The drawback with these approaches is, that you likely loose _device tree overla
 
 ## 5. Install WPAN tools and configure 6LoWPAN devices 
 
-* fire up you Raspberry Pi with the new kernel and login as user `pi` or open a terminal
-* clone _wpan-tools_ from Github, we'll put everything into `/opt/src`, todo so:
+* fire up you Raspberry Pi with the new kernel and login as user `pi` and open a terminal if you're using the desktop version
+* clone [wpan-tools](https://github.com/linux-wpan/wpan-tools) from Github, we'll put everything into `/opt/src`, todo so:
 ```
 sudo apt install git
 sudo mkdir /opt/src
@@ -331,7 +337,7 @@ sudo chown pi /opt/src
 cd /opt/src
 git clone https://github.com/linux-wpan/wpan-tools 
 ```
-* install some dependencies and packages, _before_ building the span-tools:
+* install some dependencies and packages, _before_ building the wpan-tools:
 ```
 sudo apt install dh-autoreconf libnl-3-dev libnl-genl-3-dev
 ```
