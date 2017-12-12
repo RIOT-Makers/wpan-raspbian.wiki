@@ -3,3 +3,7 @@
 ## Objectives
 
 ## Install Requirements
+
+Packages:
+
+* mbedtls: `sudo apt install libmbedtls-dev`
