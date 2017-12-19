@@ -13,6 +13,15 @@ In order to install latest version of `radvd` we first have to install some depe
 
 ### flex
 
+Starting with Raspbian Stretch (since 2017) you can install `flex` using the APT package system:
+```bash
+sudo apt install flex
+```
+
+If you encounter any problems please open an issue and also try to build `flex` from source, see below. 
+
+### flex (deprecated)
+
 Download, build and install a recent version of `flex` as follows (as before, everything goes into `opt`). _Note_: The version of `flex` in Raspbian is _2.5.36_ and is not supported by `radvd` - at least the latter does not compile.
 
 ```
