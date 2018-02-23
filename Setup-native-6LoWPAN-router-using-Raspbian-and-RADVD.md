@@ -81,7 +81,7 @@ interface lowpan0
         AdvRouterAddr on;
     };
 
-    abro fe80::a:b:c:d
+    abro fd00:1:2:3:a:b:c:d
     {
         AdvVersionLow 10;
         AdvVersionHigh 2;
@@ -93,7 +93,7 @@ interface lowpan0
 * replace the [ULA]() prefix (`fd00:1:2:3::/64`) with your own random prefix within range `fd00::/8`. If your are bad at generating random IPv6 prefixes:
   * checkout [this website](http://unique-local-ipv6.com)
   * or use [this shell script](http://www.hznet.de/tools/generate-rfc4193-addr)
-* also replace the IP address in the ABRO section with the link local address of the lowpan interface.
+* also replace the IP address in the ABRO section with the global IPv6 address (or ULA) of the lowpan interface, for multi hop wireless networks it is imperative to not use the link local address of the interface!
 * _Note_: the _openlabs_ and _microship_ transceivers both generate a new, random LLADDR on every boot. To fix the address have a look at our other [guide](https://github.com/RIOT-Makers/wpan-raspbian/wiki/Spice-up-Raspbian-for-the-IoT#systemd-lowpan) and the [README.md](https://github.com/RIOT-Makers/wpan-raspbian/blob/master/README.md).
 * _Note_: set `AdvOnLink off` otherwise the prefix will not be used for stateless address auto configuration, see [RFC 6775, section 5.4](https://tools.ietf.org/html/rfc6775#section-5.4)
 * configure IPv6 address on Pi with prefix `fd00::1:2:3` and interface EUI64 `a:b:c:d`, replace these values accordingly:
