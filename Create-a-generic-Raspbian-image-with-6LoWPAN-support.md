@@ -2,7 +2,7 @@
 
 ## Latest Notes and Known Issues
 
-* There seems to be a problem with the latest Kernel update 4.14.y, downgrade to 4.9.y as follows: `sudo rpi-update 5c80565c5c0c7f820258c792a98b56f22db2dd03`, see also [blog entry](https://forum-raspberrypi.de/forum/thread/21114-firmware-u-kernel-downgrade-mit-rpi-update/) and [firmware commits](https://github.com/Hexxeh/rpi-firmware/commits/master)
+* There seems to be a problem with the latest Kernel update 4.14.y, downgrade to 4.9.y as follows: `sudo rpi-update 936a8dc3a605c20058fbb23672d6b47bca77b0d5`, see also [blog entry 1](https://forum-raspberrypi.de/forum/thread/21114-firmware-u-kernel-downgrade-mit-rpi-update/), [blog entry 2](https://github.com/raspberrypi/linux/issues/2493#issuecomment-381648977)  and [firmware commits](https://github.com/Hexxeh/rpi-firmware/commits/master)
 * The current Raspbian (as of mid 2017) uses a Linux Kernel 4.9 which supports IEEE802.15.4 and 6LoWPAN 
 * No issues reported for the OpenLabs IEEE802.15.4 transceiver, so far
 * But, there seem to be issues with the MRF24J40MA transceiver, while the device is correctly discovered and configured (even `lowpan0`) no frames can be send or received.
