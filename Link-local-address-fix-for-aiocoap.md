@@ -1,3 +1,7 @@
+###  !!! NOTE: With recent versions of Python3 and aiocoap these fixes are not required anymore !!!
+
+----
+
 Using _link local_ addresses with Python and _aiocoap_ is not supported by default. The following workaround fixes this issue:
 
 1. Clone fixed repos for `asyncio` and `aiocoap`:
